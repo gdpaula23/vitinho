@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Home — Promo Shop</title>
+  <style>
+    :root{
+      --bg:#f7f7f7;
+      --card:#ffffff;
+      --text:#1b1b1b;
+      --muted:#6b6b6b;
+      --line:#e9e9e9;
+      --green:#0b7d6b;
+      --green-2:#0a6b5c;
+      --pill:#eaf6f3;
+      --shadow: 0 10px 26px rgba(0,0,0,.06);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:var(--bg);
+    }
+    a{text-decoration:none;color:inherit}
+    button{font-family:inherit}
+
+    .topbar{
+      background: linear-gradient(90deg, #1f6f63, #2e7a6a);
+      padding: 22px 16px;
+    }
+    .hero{
+      max-width:1180px;
+      margin:0 auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      color:#fff;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:900;
+    }
+    .mark{
+      width:38px;height:38px;border-radius:12px;
+      background:rgba(255,255,255,.15);
+      display:grid;place-items:center;
+      border:1px solid rgba(255,255,255,.2);
+    }
+    .brand .name{line-height:1.05}
+    .actions{display:flex;gap:10px;align-items:center;}
+    .chip{
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.2);
+      padding:10px 12px;
+      border-radius:14px;
+      font-weight:900;
+      font-size:13px;
+    }
+
+    .navrow{background:#fff;border-bottom:1px solid var(--line);}
+    .navinner{
+      max-width:1180px;
+      margin:0 auto;
+      padding:14px 16px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      font-weight:900;
+      letter-spacing:.2px;
+    }
+
+    .headline{
+      max-width:1180px;
+      margin:0 auto;
+      padding: 18px 16px 8px;
+      text-align:center;
+    }
+    .headline h1{margin:0;font-size:18px;font-weight:1000;}
+    .headline p{margin:6px 0 0;color:var(--muted);font-size:14px;}
+
+    .container{
+      max-width:1180px;
+      margin:0 auto;
+      padding:16px 16px 40px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.grid{grid-template-columns:1fr}}
+
+    .card{
+      background:#fff;
+      border-radius:18px;
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      min-height: 520px;
+    }
+    .cardtop{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      padding:12px 12px 6px;
+    }
+    .badge{
+      background:var(--green);
+      color:#fff;
+      font-size:12px;
+      font-weight:1000;
+      padding:6px 10px;
+      border-radius:999px;
+      white-space:nowrap;
+    }
+    .tag{
+      background:var(--pill);
+      color:var(--green-2);
+      font-size:12px;
+      font-weight:1000;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(11,125,107,.15);
+      white-space:nowrap;
+    }
+    .imgwrap{
+      height:240px;
+      display:grid;
+      place-items:center;
+      padding: 8px 18px;
+    }
+    .productimg{
+      width:100%;
+      max-width:260px;
+      height:220px;
+      object-fit:contain;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.08));
+      display:block;
+    }
+    .imgph{
+      width:260px;height:220px;
+      border-radius:18px;
+      border:1px dashed rgba(0,0,0,.15);
+      display:grid;place-items:center;
+      text-align:center;
+      padding:14px;
+      color:var(--muted);
+      font-weight:1000;
+      background: linear-gradient(180deg, rgba(11,125,107,.06), rgba(11,125,107,0));
+    }
+
+    .content{
+      padding:14px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      flex:1;
+    }
+    .title{font-weight:1000;font-size:16px;margin:0;line-height:1.2}
+    .desc{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+    .price{display:flex;flex-direction:column;gap:2px;}
+    .old{color:#999;text-decoration:line-through;font-size:13px;}
+    .now{color:var(--green-2);font-size:20px;font-weight:1100;}
+
+    .btn{
+      margin-top:auto;
+      background:var(--green-2);
+      color:#fff;
+      border:none;
+      border-radius:14px;
+      padding:12px;
+      font-weight:1000;
+      cursor:pointer;
+    }
+    .btn:active{transform:translateY(1px)}
+
+    .infoBlock{
+      margin-top:32px;
+      background:#fff;
+      border-radius:22px;
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      padding:22px;
+      text-align:left;
+    }
+    .infoBlock h2{margin:0;font-size:20px;font-weight:1100;}
+    .infoBlock p{margin:12px 0 0;color:var(--muted);line-height:1.6;font-size:14px;}
+    .pill{
+      display:inline-block;
+      background:var(--pill);
+      color:var(--green-2);
+      font-weight:1000;
+      font-size:12px;
+      padding:6px 12px;
+      border-radius:999px;
+      margin-bottom:10px;
+      border:1px solid rgba(11,125,107,.15);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="hero">
+      <div class="brand">
+        <div class="mark">🛍️</div>
+        <div class="name">PROMO<br>SHOP</div>
+      </div>
+      <div class="actions">
+        <div class="chip">Checkout via link</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="navrow">
+    <div class="navinner">
+      <span>LOJA</span>
+      <span>CATÁLOGO</span>
+      <span></span>
+    </div>
+  </div>
+
+  <div class="headline">
+    <h1>Escolha seu produto favorito</h1>
+    <p>10 produtos • clique em Comprar para ir ao checkout</p>
+  </div>
+
+  <div class="container">
+    <div id="grid" class="grid"></div>
+
+    <div class="infoBlock">
+      <span class="pill">✨ Novidades</span>
+      <h2>Tudo sobre os lançamentos</h2>
+
+      <p>
+        Os últimos lançamentos reunidos em um só lugar! Confira as principais novidades que preparamos para você e encontre o seu novo item favorito.
+      </p>
+      <p>
+        Estamos sempre desenvolvendo novos produtos para que você possa deixar a sua rotina de autocuidados ainda melhor.
+      </p>
+      <p>
+        Para encontrar o item ideal, você pode filtrar os produtos por categoria, como Cabelos, Perfumaria, Maquiagem, Cuidados para Pele e Corpo e Banho, além da faixa de preço desejada.
+      </p>
+      <p>
+        Outra forma de encontrar o lançamento perfeito é escolhendo entre diferentes linhas e coleções, facilitando a busca pelo produto que mais combina com você.
+      </p>
+      <p>
+        Para quem ama presentear ou colecionar, também existem edições especiais com kits temáticos e embalagens exclusivas.
+      </p>
+      <p>
+        Confira os últimos lançamentos e encontre o seu novo item favorito!
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // ✅ Coloque suas imagens em /images (p1.png...p10.png)
+    // ✅ Troque buyUrl pelos links de checkout que você controla/autoriza
+    const products = [
+      { id:"p1", image:"images/p1.png", tag:"Lançamento", badge:"Oferta", title:"Kit Nuvem de Alegria", desc:"Cuidado completo e fragrância para elevar o astral.", old:129.90, now:49.90, buyUrl:"https://pagamento.faberrhoje.shop/checkout?product=60aa6115-03ea-11f1-b2a5-46da4690ad53" },
+      { id:"p2", image:"images/p2.png", tag:"Mais vendido", badge:"Oferta", title:"Kit Celebre Sua Força (2 itens)", desc:"Fragrância marcante com sensação de conforto.", old:159.90, now:87.90, buyUrl:"https://pagamento.faberrhoje.shop/checkout?product=b59d8de2-03ea-11f1-b2a5-46da4690ad53" },
+      { id:"p3", image:"images/p3.png", tag:"Lançamento", badge:"Oferta", title:"Kit Cuide-se Bem Deleite (3 itens)", desc:"Rotina com limpeza, hidratação e perfumação.", old:199.90, now:139.90, buyUrl:"https://pagamento.faberrhoje.shop/checkout?product=c225ba7f-03ea-11f1-b2a5-46da4690ad53" },
+      { id:"p4", image:"images/p4.png", tag:"Destaque", badge:"Oferta", title:"Kit Melancia (7 itens)", desc:"Combo presenteável e completo para o dia a dia.", old:139.90, now:72.90, buyUrl:"https://pagamento.faberrhoje.shop/checkout?product=cf90c9f3-03ea-11f1-b2a5-46da4690ad53" },
+      { id:"p5", image:"images/p5.png", tag:"Mais vendido", badge:"Oferta", title:"Combo Doçura na Pessegura (7 itens)", desc:"Pele perfumada e hidratada em uma rotina completa.", old:119.90, now:53.90, buyUrl:"https://pagamento.faberrhoje.shop/checkout?product=ee5031fb-03ea-11f1-b2a5-46da4690ad53" },
+      { id:"p6", image:"images/p6.png", tag:"Edição limitada", badge:"Oferta", title:"Combo Chocolate (4 itens)", desc:"Aroma envolvente com sensação de cuidado.", old:149.90, now:96.90, buyUrl:"https://pagamento.faberrhoje.shop/checkout?product=f7933228-03ea-11f1-b2a5-46da4690ad53" },
+      { id:"p7", image:"images/p7.png", tag:"Mais vendido", badge:"Oferta", title:"Kit Liz Sublime (2 itens)", desc:"Sofisticação e presença em um combo prático.", old:99.90, now:59.90, buyUrl:"https://pagamento.faberrhoje.shop/checkout?product=02b16c4a-03eb-11f1-b2a5-46da4690ad53" },
+      { id:"p8", image:"images/p8.png", tag:"Lançamento", badge:"Oferta", title:"Kit Lily (2 itens)", desc:"Toque elegante e delicado para momentos especiais.", old:119.90, now:89.90, buyUrl:"https://pagamento.faberrhoje.shop/checkout?product=1439fe53-03eb-11f1-b2a5-46da4690ad53" },
+      { id:"p9", image:"images/p10.png", tag:"Mais vendido", badge:"Oferta", title:"Kit Floratta Red (4 itens)", desc:"Fragrância e autocuidado em um kit completo.", old:179.90, now:89.90, buyUrl:"https://pagamento.faberrhoje.shop/checkout?product=1dc49954-03eb-11f1-b2a5-46da4690ad53" },
+      { id:"p10", image:"images/p9.png", tag:"Edição limitada", badge:"Oferta", title:"Kit Deleite Chocolatudo (8 itens)", desc:"Combo para presentear ou colecionar com carinho.", old:229.90, now:183.90, buyUrl:"https://pagamento.faberrhoje.shop/checkout?product=27959545-03eb-11f1-b2a5-46da4690ad53" },
+    ];
+
+    const brl = (v) => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+
+    function imageHTML(p){
+      const safeTitle = (p.title||"Produto").replace(/"/g, "&quot;");
+      const src = p.image || "";
+      return `
+        <img class="productimg" src="${src}" alt="${safeTitle}"
+          onerror="this.outerHTML='<div class=&quot;imgph&quot;>SEM IMAGEM<br><small>${safeTitle}</small></div>'">
+      `;
+    }
+
+    function render(){
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+      products.forEach(p=>{
+        const el = document.createElement("article");
+        el.className = "card";
+        el.innerHTML = `
+          <div class="cardtop">
+            <span class="badge">${p.badge}</span>
+            <span class="tag">${p.tag}</span>
+          </div>
+          <div class="imgwrap">${imageHTML(p)}</div>
+          <div class="content">
+            <h2 class="title">${p.title}</h2>
+            <p class="desc">${p.desc}</p>
+            <div class="price">
+              <div class="old">${brl(p.old)}</div>
+              <div class="now">${brl(p.now)}</div>
+            </div>
+            <button class="btn" type="button" data-buy="${p.id}">Comprar</button>
+          </div>
+        `;
+        grid.appendChild(el);
+      });
+    }
+
+    document.addEventListener("click", (e)=>{
+      const id = e.target.closest("[data-buy]")?.getAttribute("data-buy");
+      if(!id) return;
+      const p = products.find(x => x.id === id);
+      if(!p) return;
+      
+      window.location.href = p.buyUrl;
+    });
+
+    render();
+  </script>
+</body>
+</html>
